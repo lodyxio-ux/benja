@@ -1,0 +1,318 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Capital Extraction &amp; Flow Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#444748",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f7f3f2",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-container": "#7a505a",
+                        "tertiary-fixed-dim": "#b2cad3",
+                        "secondary-fixed-dim": "#efb8c4",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fdf8f8",
+                        "secondary-fixed": "#ffd9e0",
+                        "primary-container": "#1c1b1b",
+                        "surface-container": "#f1edec",
+                        "tertiary-container": "#061e25",
+                        "on-secondary-fixed-variant": "#633b45",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed": "#061e25",
+                        "inverse-surface": "#313030",
+                        "background": "#fdf8f8",
+                        "on-secondary-fixed": "#31111b",
+                        "secondary": "#7d525d",
+                        "surface": "#fdf8f8",
+                        "primary-fixed": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#cee7f0",
+                        "inverse-on-surface": "#f4f0ef",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-container": "#708890",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-high": "#ebe7e6",
+                        "surface-dim": "#ddd9d8",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-tint": "#5f5e5e",
+                        "outline": "#747878",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#344a52",
+                        "secondary-container": "#fec6d2",
+                        "brand-pink": "#F3BCC8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #F3BCC8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heart-shape {
+            mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .custom-chart-gradient {
+            background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-surface">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 bg-brand-pink">
+<button class="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center hover:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-label-lg font-label-lg uppercase tracking-wider">Capital Extraction &amp; Flow Analytics</h1><p class="text-[10px] font-label-sm text-on-surface/60 normal-case tracking-normal mt-1 text-center">This dashboard summarizes historical capital movement, payout performance, and overall portfolio activity.</p>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-black/10">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate financial executive in a minimalist studio setting. The lighting is soft and high-key, matching a light-mode UI aesthetic. The background is a clean, off-white paper texture. The subject wears a sharp black suit, echoing the high-contrast bold layout of the design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0iAVOuCNuDfSLDovkENCvLegpXoSzfkfXmqv6YHtsCOUSw7PgEHc9nJ9uKUblvzysk-oyce9Ds-7l8AItk7E0VJ7hvovtLX4oRlH_sgQZWW8SCZTsXxSH-hZ-v9BhIaaHA0bmZ56JQxHPSKasE1BKgcx0ykbDon9gmq_76Yo7nLXD7nLl33ozXPX-Tu7Mal3m3z-erElqfjKotzQMp0aFfFii53ko3ihR61NPnBnCn64B6U5I8aBwlZ_7SEgdMo8TcBeH9TvhrruG">
+</div>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-lg mx-auto">
+<!-- Date Selector (Mimicking original layout) -->
+<div class="flex justify-between items-center mb-8 overflow-x-auto py-2 no-scrollbar">
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">MO</span>
+<span class="text-body-md font-bold">11</span>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2 relative">
+<span class="text-label-sm font-label-sm">TU</span>
+<span class="text-body-md font-bold">12</span>
+<div class="w-1 h-1 bg-black rounded-full absolute -bottom-1"></div>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">WE</span>
+<span class="text-body-md font-bold">13</span>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">TH</span>
+<span class="text-body-md font-bold">14</span>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">FR</span>
+<span class="text-body-md font-bold">15</span>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">SA</span>
+<span class="text-body-md font-bold">16</span>
+</div>
+<div class="flex flex-col items-center bg-black text-white rounded-full px-3 py-4">
+<span class="text-label-sm font-label-sm">SU</span>
+<span class="text-body-md font-bold">17</span>
+</div>
+<div class="flex flex-col items-center opacity-40 px-2">
+<span class="text-label-sm font-label-sm">MO</span>
+<span class="text-body-md font-bold">18</span>
+</div>
+</div>
+<!-- Core Metric (Heart Container Mimic) -->
+<div class="relative flex flex-col items-center justify-center mb-10 py-12">
+<div class="absolute inset-0 flex items-center justify-center opacity-30">
+<div class="w-72 h-72 heart-shape" style="transform: scale(1.018);"></div>
+</div>
+<div class="relative z-10 text-center">
+<p class="text-label-lg font-label-lg opacity-70 mb-1">Net Profit Payout</p>
+<div class="flex items-baseline justify-center gap-1">
+<h2 class="text-display-lg font-display-lg leading-none">+3,714.28</h2>
+<span class="text-label-lg font-label-lg">ETB</span>
+</div>
+<p class="text-label-sm font-label-sm mt-4 max-w-[240px] mx-auto leading-tight text-on-surface/80">
+                    ⚠️ 40% Liquidity Guardrail Operational: 4,800 ETB Locked Floor Balance
+                </p>
+</div>
+</div>
+<!-- Secondary Grid -->
+<div class="flex justify-between gap-4 mb-10 text-center">
+<div class="flex-1">
+<p class="text-[10px] font-bold uppercase tracking-widest opacity-60 mb-1">Total Deposited</p>
+<p class="text-headline-md font-headline-md">12,000 <span class="text-label-sm opacity-60">ETB</span></p>
+</div>
+<div class="flex-1">
+<p class="text-[10px] font-bold uppercase tracking-widest opacity-60 mb-1">Total Withdrawn</p>
+<p class="text-headline-md font-headline-md">4,200 <span class="text-label-sm opacity-60">ETB</span></p>
+</div>
+</div>
+<!-- Main Action Buttons -->
+<div class="flex items-center gap-3 mb-16">
+<button class="flex-grow bg-black text-white h-14 rounded-full font-label-lg text-label-lg px-6 hover:opacity-90 active:scale-95 transition-all">
+                Initiate Automated Payout Slip Request
+            </button>
+<button class="w-14 h-14 rounded-full bg-white/20 border border-black/5 flex items-center justify-center hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined">sync</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-white/20 border border-black/5 flex items-center justify-center hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Summary & Chart Section -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="text-headline-md font-headline-md mb-4">Historical Ledger Timeline View</h3><p class="text-label-sm font-label-sm text-on-surface/60 mb-4">The chart visualizes payout and network performance trends over time to help users monitor long-term activity.</p>
+<div class="flex gap-6">
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60">Daily Average Yield</p>
+<p class="text-label-lg font-label-lg">75 <span class="text-label-sm opacity-50">ETB</span></p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60">Task Returns Core</p>
+<p class="text-label-lg font-label-lg">54 <span class="text-label-sm opacity-50">ETB</span></p>
+</div>
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60">Max Single Multi-Tier</p>
+<p class="text-label-lg font-label-lg">123 <span class="text-label-sm opacity-50">ETB</span></p>
+</div>
+</div>
+</div>
+<div class="bg-black text-white px-4 py-2 rounded-full text-label-sm flex items-center gap-2">
+                    Today
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Chart Simulation -->
+<div class="relative h-48 w-full mt-10">
+<svg class="w-full h-full preserve-3d" viewBox="0 0 400 150">
+<defs>
+<linearGradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(0,0,0,0.1); stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(0,0,0,0); stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+<!-- Grid Lines (Simplified) -->
+<path d="M0,130 L400,130" stroke="black" stroke-dasharray="4" stroke-opacity="0.05"></path>
+<!-- The Wavy Line -->
+<path d="M0,110 Q25,120 50,105 T100,90 T150,110 T200,60 T250,95 T300,80 T350,115 T400,90" fill="transparent" stroke="black" stroke-width="2.5"></path>
+<!-- Highlight Point -->
+<circle cx="200" cy="60" fill="black" r="4"></circle>
+<line stroke="black" stroke-dasharray="4" stroke-opacity="0.3" stroke-width="1" x1="200" x2="200" y1="60" y2="130"></line>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-4 px-2">
+<span class="text-[10px] font-bold opacity-40">Mon</span>
+<span class="text-[10px] font-bold opacity-40">Tue</span>
+<span class="text-[10px] font-bold opacity-40">Wed</span>
+<span class="text-[10px] font-bold">10:00</span>
+<span class="text-[10px] font-bold opacity-40">Fri</span>
+<span class="text-[10px] font-bold opacity-40">Sat</span>
+<span class="text-[10px] font-bold opacity-40">Sun</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Following JSON Style Guidance) -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full z-50 bg-primary dark:bg-primary-container shadow-xl flex justify-around items-center px-4 py-2 mx-auto max-w-md">
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-label-sm font-label-sm-mobile">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-2 h-12 w-12 scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-sm font-label-sm-mobile">Affiliate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-sm font-label-sm-mobile">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the payout button
+        const payoutBtn = document.querySelector('button.bg-black');
+        payoutBtn.addEventListener('mousedown', () => {
+            payoutBtn.style.transform = 'scale(0.96)';
+        });
+        payoutBtn.addEventListener('mouseup', () => {
+            payoutBtn.style.transform = 'scale(1)';
+        });
+
+        // Simple animation for the heart background
+        const heart = document.querySelector('.heart-shape');
+        let scale = 1;
+        let direction = 0.002;
+        function pulse() {
+            scale += direction;
+            if (scale > 1.05 || scale < 0.95) direction *= -1;
+            heart.style.transform = `scale(${scale})`;
+            requestAnimationFrame(pulse);
+        }
+        pulse();
+    </script>
+
+
+</body></html>

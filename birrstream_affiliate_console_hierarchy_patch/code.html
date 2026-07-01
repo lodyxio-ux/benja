@@ -1,0 +1,286 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>WalletHub - Affiliate Console</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Hanken Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#444748",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f7f3f2",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#7a505a",
+                    "tertiary-fixed-dim": "#b2cad3",
+                    "secondary-fixed-dim": "#efb8c4",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#858383",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fdf8f8",
+                    "secondary-fixed": "#ffd9e0",
+                    "primary-container": "#1c1b1b",
+                    "surface-container": "#f1edec",
+                    "tertiary-container": "#061e25",
+                    "on-secondary-fixed-variant": "#633b45",
+                    "primary": "#000000",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-background": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed": "#061e25",
+                    "inverse-surface": "#313030",
+                    "background": "#F4EFE6", /* Overriding for specific visual match */
+                    "on-secondary-fixed": "#31111b",
+                    "secondary": "#7d525d",
+                    "surface": "#fdf8f8",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#cee7f0",
+                    "inverse-on-surface": "#f4f0ef",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#708890",
+                    "on-primary-fixed": "#1c1b1b",
+                    "surface-container-high": "#ebe7e6",
+                    "surface-dim": "#ddd9d8",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-tint": "#5f5e5e",
+                    "outline": "#747878",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-fixed-variant": "#344a52",
+                    "secondary-container": "#fec6d2",
+                    "olive-ribbon": "#B0E57C"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "sm": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F4EFE6;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-card {
+            background-color: #f1edec;
+            border-radius: 28px;
+        }
+        .active-glow {
+            filter: drop-shadow(0 0 8px rgba(176, 229, 124, 0.4));
+        }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface">
+<!-- Top App Bar (Shared Component Strategy) -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full sticky top-0 bg-[#F4EFE6] z-40">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">BirrStream</h1>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">notifications</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a tech-savvy affiliate manager in a bright, modern office setting. The lighting is soft and natural, emphasizing a professional yet approachable aesthetic. The background is a clean, minimalist workspace with subtle high-contrast accents of pink and olive, matching a premium fintech design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdhu5Z3dKkBaT85rzlJK9dKyZjavTvtdxusiGkHqPPWWnBLCQ71JwqZ1iqYHl-AhUcBf3KF9YeJ1NO_6B8S8sn1yH_L4vHVSWbccr5_ypXwRCftRyh4V2QD9XWZ83XTi3ZA_1r2L7awj9O-CSASwdL2RzxNghdgYjVkV7YH4EKS6vqBW5kzmhFgemznE88pk32UZltJGrkajTk8VN9MuVPmobAWr4a8qAxw5GkmYhNMm0dBxQVmT6FlkA5IVWMiuJIldwks-TKBQHb">
+</div>
+</div>
+</header>
+<main class="px-margin-mobile pb-32">
+<!-- Profile Header Section -->
+<section class="flex gap-6 mt-6 mb-8 items-start">
+<div class="relative">
+<div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A creative profile picture of a young professional with a friendly expression, styled with a warm, editorial feel. The background is a flat, pastel-toned studio setting. The image is crisp and high-resolution, following the modern corporate lifestyle aesthetic with airy whitespace and high-contrast focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmWlVEU66JrkeCpOLcRUwfAqWhKQVoO_71Gnvyf6ramh2Kg4hHRzGgS2xA0cEzPT5jA6QMzViinRwsnHkTHE_I-9vfWvV1lPzMsWfTYiO0-tFlguwdmvkFN6ld84uxb-Kq9uA7gwIS7kRfNfTJD05ZKtbEm2fAIgxePa8abkMUwlTcnXadtcAR6iiDNMtumbmcTqF_GiJd4w6co9kmFmBbpTvqOceAjXdB5Pv5V-9j9_jQ9-SrUrslcdBRMaOCUc_0r71V6_41nAwV">
+</div>
+<div class="absolute -top-2 -right-2 bg-secondary-container p-1 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[16px] text-on-secondary-container">edit</span>
+</div>
+</div>
+<div class="flex-1">
+<h2 class="text-[36px] leading-[40px] font-bold tracking-tight text-primary">Chala_S</h2>
+<div class="flex justify-between mt-4">
+<div>
+<p class="text-[14px] font-bold text-primary">VIP Level 2</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium mt-1">Status</p>
+</div>
+<div>
+<p class="text-[14px] font-bold text-primary">Active Partner</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium mt-1">Level</p>
+</div>
+<div>
+<p class="text-[14px] font-bold text-primary">12/2026</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium mt-1">Joined</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Olive Ribbon (Invite Node) -->
+<div class="bg-olive-ribbon rounded-full py-4 px-6 flex justify-between items-center mb-3 shadow-sm">
+<div class="flex items-center gap-2 overflow-hidden">
+<p class="text-label-lg font-label-lg text-primary-container truncate">Invite Node: bstream.et/ref?id=1EG4TE5</p>
+<span class="material-symbols-outlined text-[18px] text-primary-container opacity-60">info</span>
+</div>
+<p class="text-label-lg font-label-lg text-primary-container whitespace-nowrap ml-4">142 Active Users</p>
+</div>
+<p class="text-[14px] leading-relaxed text-on-surface-variant px-2 mb-2">Every verified referral becomes part of your earning network after activating a qualifying package.</p><p class="text-[14px] leading-relaxed text-on-surface-variant px-2 mb-8 -mt-6 opacity-80">Share your referral code to begin expanding your earning network.</p>
+<!-- Affiliate Network List -->
+<section class="mb-10">
+<h3 class="text-headline-md font-headline-md mb-2 text-primary">Affiliate Network Topology</h3>
+<p class="text-[14px] leading-relaxed text-on-surface-variant mb-5">Each level represents a deeper generation of referrals and may unlock additional commission opportunities as your network expands.</p>
+<div class="bento-card overflow-hidden" style="transform: scale(1);">
+<!-- Row 1 -->
+<div class="flex items-center p-5 border-b border-outline-variant/30 active:bg-surface-variant transition-colors cursor-pointer" style="transform: scale(1);">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-secondary-fixed">hub</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-primary">Level 1 Network (Direct Affiliates)</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-primary text-white text-[12px] font-bold px-2 py-0.5 rounded-md">24</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center p-5 border-b border-outline-variant/30 active:bg-surface-variant transition-colors cursor-pointer" style="transform: scale(1);">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant">account_tree</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-primary">Level 2 Network (Secondary Generation)</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-primary text-white text-[12px] font-bold px-2 py-0.5 rounded-md">68</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center p-5 border-b border-outline-variant/30 active:bg-surface-variant transition-colors cursor-pointer" style="transform: scale(1);">
+<div class="w-12 h-12 rounded-full bg-olive-ribbon/40 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-primary">Level 3 Network (Generational Downstream)</p>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center p-5 active:bg-surface-variant transition-colors cursor-pointer" style="transform: scale(1);">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-secondary-container">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-semibold text-primary">Cumulative Commission Ledger</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-primary text-white text-[12px] font-bold px-2 py-0.5 rounded-md">ETB</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Platform Infrastructure Section -->
+<section class="mb-10">
+<h3 class="text-headline-md font-headline-md mb-4 text-primary">Platform Infrastructure Options</h3>
+<div class="bento-card p-5 flex items-center justify-between active:bg-surface-variant transition-colors cursor-pointer" style="transform: scale(1);">
+<div class="flex items-center">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-on-secondary-fixed">settings</span>
+</div>
+<p class="text-body-md font-semibold text-primary">Payment Gateway &amp; Operational Rules</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar (Shared Component Strategy) -->
+<!-- Applying style_shell_layout, style_component_shape, and active logic -->
+<nav class="fixed bottom-6 left-0 right-0 flex justify-around items-center px-4 py-2 mx-auto max-w-md bg-primary dark:bg-primary-container shadow-xl fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full z-50">
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined font-medium">home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined font-medium">checklist</span>
+</a>
+<!-- FAB style middle action -->
+<div class="relative -top-6">
+<button class="bg-secondary-container text-on-secondary-container w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-90 transition-all duration-200" style="background-color: rgb(243, 188, 200);">
+<span class="material-symbols-outlined text-[32px] font-medium">add</span>
+</button>
+</div>
+<!-- Affiliate is Active (Matching current page intent) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-2 h-12 w-12 hover:scale-110 transition-transform active:scale-90 transition-all duration-200" href="#" style="background-color: rgb(243, 188, 200);">
+<span class="material-symbols-outlined font-medium">group</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-primary-container opacity-60 p-2 hover:scale-110 transition-transform active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined font-medium">settings</span>
+</a>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.bento-card > div, .bento-card').forEach(item => {
+            item.addEventListener('mousedown', () => {
+                item.style.transform = 'scale(0.98)';
+                item.style.transition = 'transform 0.1s ease';
+            });
+            item.addEventListener('mouseup', () => {
+                item.style.transform = 'scale(1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+</body></html>

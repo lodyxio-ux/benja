@@ -1,0 +1,290 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BirrStream - VIP Procurement Matrix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#31111b",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary-fixed-dim": "#b2cad3",
+                        "on-tertiary-fixed": "#061e25",
+                        "inverse-on-surface": "#f4f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-primary-fixed-variant": "#474646",
+                        "tertiary": "#000000",
+                        "outline": "#747878",
+                        "surface": "#fdf8f8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#cee7f0",
+                        "on-secondary-fixed-variant": "#633b45",
+                        "on-primary-container": "#858383",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-container": "#708890",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#344a52",
+                        "primary-fixed": "#e5e2e1",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-container-high": "#ebe7e6",
+                        "on-primary-fixed": "#1c1b1b",
+                        "secondary-fixed": "#ffd9e0",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container": "#f1edec",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#7a505a",
+                        "surface-bright": "#fdf8f8",
+                        "tertiary-container": "#061e25",
+                        "secondary": "#7d525d",
+                        "outline-variant": "#c4c7c7",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-container": "#fec6d2",
+                        "primary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "background": "#fdf8f8",
+                        "surface-dim": "#ddd9d8",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#efb8c4",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#5f5e5e",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-low": "#f7f3f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin-mobile": "20px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F4EFE6; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-surface-dim text-primary dark:text-primary-fixed fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 shadow-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">BirrStream</h1>
+<button class="w-8 h-8 flex items-center justify-center hover:opacity-80 transition-opacity tap-highlight-transparent active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="pt-24 px-margin-mobile max-w-4xl mx-auto space-y-xl">
+<!-- Header -->
+<section class="space-y-sm">
+<h2 class="font-headline-lg md:font-display-lg text-headline-lg md:text-display-lg text-primary">VIP Subscription Matrix</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Unlock higher daily returns and premium features by upgrading your procurement tier. Every VIP Tier has a fixed investment amount, a defined daily yield, and a 7-day earning cycle so you can compare tiers more confidently.</p>
+</section>
+<!-- Bento Grid for VIP Tiers -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- VIP 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-md transition-transform hover:-translate-y-1 duration-300 border-2 border-primary shadow-md">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-primary">VIP 1</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">Active</span><span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm ml-2">Current Tier</span><p class="text-label-sm text-outline mt-1 text-right">Your current earning plan.</p>
+</div>
+<div class="space-y-2 flex-grow">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cost</span>
+<span class="font-bold">500 Birr</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Daily Return</span>
+<span class="font-bold text-[#AEC6CF]">71.43 Birr</span>
+</div><p class="text-label-sm text-outline mt-1">Designed for new investors.</p>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cycle</span>
+<span class="">7 Days</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-opacity">Active Plan</button>
+</div>
+<!-- VIP 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-md border border-[#F3BCC8] relative overflow-hidden transition-transform hover:-translate-y-1 duration-300">
+<div class="absolute top-0 right-0 bg-[#F3BCC8] text-primary px-3 py-1 rounded-bl-xl font-label-sm text-label-sm">Popular</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-primary">VIP 2</h3>
+</div>
+<div class="space-y-2 flex-grow">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cost</span>
+<span class="font-bold">3,000 Birr</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Daily Return</span>
+<span class="font-bold text-[#AEC6CF]">428.57 Birr</span>
+</div><p class="text-label-sm text-outline mt-1">Balanced growth for consistent earnings.</p>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cycle</span>
+<span class="">7 Days</span>
+</div>
+</div>
+<button class="w-full bg-[#F3BCC8] text-primary py-3 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-opacity">Upgrade</button><p class="text-center text-label-sm text-outline mt-1 opacity-80">Your recommended next step.</p>
+</div>
+<!-- VIP 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-md transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-primary">VIP 3</h3>
+</div>
+<div class="space-y-2 flex-grow">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cost</span>
+<span class="font-bold">12,000 Birr</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Daily Return</span>
+<span class="font-bold text-[#AEC6CF]">1,714.28 Birr</span>
+</div><p class="text-label-sm text-outline mt-1">Higher daily returns for expanding portfolios.</p>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cycle</span>
+<span class="">7 Days</span>
+</div>
+</div>
+<button class="w-full bg-surface-variant text-on-surface-variant py-3 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-opacity">Upgrade</button>
+</div>
+<!-- VIP 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-md transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-primary">VIP 4</h3>
+</div>
+<div class="space-y-2 flex-grow">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cost</span>
+<span class="font-bold">26,000 Birr</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Daily Return</span>
+<span class="font-bold text-[#AEC6CF]">3,714.28 Birr</span>
+</div><p class="text-label-sm text-outline mt-1">Optimized for experienced participants.</p>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cycle</span>
+<span class="">7 Days</span>
+</div>
+</div>
+<button class="w-full bg-surface-variant text-on-surface-variant py-3 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-opacity">Upgrade</button>
+</div>
+<!-- VIP 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-md transition-transform hover:-translate-y-1 duration-300">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-primary">VIP 5</h3>
+</div>
+<div class="space-y-2 flex-grow">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cost</span>
+<span class="font-bold">50,000 Birr</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Daily Return</span>
+<span class="font-bold text-[#AEC6CF]">7,142.85 Birr</span>
+</div><p class="text-label-sm text-outline mt-1">Maximum earning potential within the standard VIP program.</p>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Cycle</span>
+<span class="">7 Days</span>
+</div>
+</div>
+<button class="w-full bg-surface-variant text-on-surface-variant py-3 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-opacity">Upgrade</button>
+</div>
+<!-- Locked Premium Tiers -->
+<div class="bg-surface-variant/50 rounded-xl p-lg flex flex-col items-center justify-center gap-sm text-center min-h-[200px]">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">lock</span>
+<h4 class="font-headline-md text-headline-md text-on-surface-variant">Premium Tiers</h4><p class="text-label-sm text-on-surface-variant mt-1">Elite, Apex, Titan, Alpha<br>Future milestones based on platform achievement</p>
+<p class="font-label-sm text-label-sm text-outline">Elite, Apex, Titan, Alpha<br>Coming Soon</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-primary dark:bg-surface-container-highest text-on-primary dark:text-on-surface font-label-sm text-label-sm fixed bottom-0 w-full z-50 rounded-t-xl shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center px-xs pb-sm h-20 md:hidden">
+<button class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="truncate w-full text-center">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="assignment">assignment</span>
+<span class="truncate w-full text-center">Tasks</span>
+</button>
+<!-- Active / Center Action -->
+<button class="flex flex-col items-center justify-center text-secondary-container dark:text-secondary font-bold hover:bg-primary-container/10 transition-colors w-16 h-full relative z-10">
+<div class="bg-secondary-container text-primary rounded-full scale-110 -mt-6 shadow-md w-12 h-12 flex items-center justify-center">
+<span class="material-symbols-outlined fill" data-icon="add" data-weight="fill">add</span>
+</div>
+<span class="truncate w-full text-center mt-1">Deposit</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="truncate w-full text-center">Affiliate</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="truncate w-full text-center">Settings</span>
+</button>
+</nav>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed top-0 right-margin-mobile h-16 items-center gap-lg z-50 text-on-surface-variant">
+<a class="font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Tasks</a>
+<a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1" href="#">Deposit</a>
+<a class="font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Affiliate</a>
+<a class="font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+
+
+
+
+</body></html>

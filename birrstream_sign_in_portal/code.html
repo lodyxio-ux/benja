@@ -1,0 +1,185 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BirrStream Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#313030",
+                        "inverse-primary": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#344a52",
+                        "on-tertiary-fixed": "#061e25",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#7a505a",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-dim": "#ddd9d8",
+                        "surface-container-high": "#ebe7e6",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffd9e0",
+                        "on-tertiary-container": "#708890",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "primary-fixed": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container": "#f1edec",
+                        "primary": "#000000",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "tertiary-container": "#061e25",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#633b45",
+                        "primary-container": "#1c1b1b",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#444748",
+                        "surface-bright": "#fdf8f8",
+                        "outline-variant": "#c4c7c7",
+                        "background": "#fdf8f8",
+                        "tertiary-fixed-dim": "#b2cad3",
+                        "surface": "#fdf8f8",
+                        "surface-container-low": "#f7f3f2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#cee7f0",
+                        "secondary": "#7d525d",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#efb8c4",
+                        "on-secondary-fixed": "#31111b",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fec6d2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "lg": "24px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4EFE6;
+        }
+        /* Custom styles to override tailwind forms if needed for the highly specific look requested */
+        input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+            box-shadow: none;
+            border-color: #121212;
+        }
+        input[type="checkbox"]:checked {
+            background-color: #121212;
+            border-color: #121212;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center font-body-md text-on-surface p-margin-mobile antialiased">
+<main class="w-full max-w-md flex flex-col space-y-xl">
+<!-- Header Section -->
+<div class="flex flex-col items-center space-y-sm text-center pt-xl">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">BirrStream</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Welcome back. Please log in to continue.</p>
+</div>
+<!-- Form Section -->
+<form action="#" class="flex flex-col space-y-lg bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-surface-container-high relative overflow-hidden" method="POST">
+<!-- Subtle accent top border -->
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-container"></div>
+<div class="space-y-md">
+<!-- Username/Email Field -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs" for="identifier">Username or Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-70" data-icon="person">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border-b border-surface-variant rounded-t-DEFAULT focus:outline-none focus:ring-0 focus:border-primary transition-colors font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant placeholder:opacity-50" id="identifier" name="identifier" placeholder="Enter your username or email" required="" type="text">
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-70" data-icon="lock">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border-b border-surface-variant rounded-t-DEFAULT focus:outline-none focus:ring-0 focus:border-primary transition-colors font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant placeholder:opacity-50" id="password" name="password" placeholder="Enter your password" required="" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Options Row -->
+<div class="flex items-center justify-between mt-sm">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-surface-container-lowest transition-colors cursor-pointer" id="remember-me" name="remember-me" type="checkbox">
+<label class="ml-2 block font-label-sm text-label-sm text-on-surface-variant cursor-pointer" for="remember-me">
+                        Remember me
+                    </label>
+</div>
+<div class="text-sm">
+<a class="font-label-sm text-label-sm text-primary hover:opacity-80 transition-opacity underline decoration-surface-variant hover:decoration-primary underline-offset-4" href="#">
+                        Forgot Password?
+                    </a>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-sm">
+<button class="w-full flex justify-center py-4 px-4 border border-transparent rounded-full shadow-sm font-label-lg text-label-lg text-on-primary bg-primary hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-surface-container-lowest transition-all active:scale-[0.98]" type="submit">
+                    Login
+                </button>
+</div>
+</form>
+<!-- Footer Links -->
+<div class="text-center mt-xl">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Don't have an account? 
+                <a class="font-label-lg text-label-lg text-primary hover:opacity-80 transition-opacity ml-1 border-b border-primary pb-[1px]" href="#">Sign Up</a>
+</p>
+</div>
+</main>
+</body></html>

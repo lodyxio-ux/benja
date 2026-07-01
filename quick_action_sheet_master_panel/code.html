@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BirrStream - Account Actions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#7a505a",
+                      "on-surface-variant": "#444748",
+                      "secondary-fixed-dim": "#efb8c4",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#fec6d2",
+                      "outline": "#747878",
+                      "surface": "#fdf8f8",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c4c7c7",
+                      "surface-variant": "#e5e2e1",
+                      "surface-dim": "#ddd9d8",
+                      "on-primary-container": "#858383",
+                      "inverse-on-surface": "#f4f0ef",
+                      "background": "#fdf8f8",
+                      "on-tertiary-fixed": "#061e25",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-secondary-fixed-variant": "#633b45",
+                      "on-secondary-fixed": "#31111b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f7f3f2",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#313030",
+                      "secondary": "#7d525d",
+                      "primary": "#000000",
+                      "surface-container-high": "#ebe7e6",
+                      "on-tertiary-container": "#708890",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#061e25",
+                      "surface-bright": "#fdf8f8",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#344a52",
+                      "surface-container-highest": "#e5e2e1",
+                      "inverse-primary": "#c8c6c5",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "surface-container": "#f1edec",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "primary-fixed": "#e5e2e1",
+                      "tertiary": "#000000",
+                      "on-background": "#1c1b1b",
+                      "secondary-fixed": "#ffd9e0",
+                      "tertiary-fixed-dim": "#b2cad3",
+                      "tertiary-fixed": "#cee7f0",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xs": "4px",
+                      "margin-mobile": "20px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F4EFE6; /* Ivory base */
+            overflow: hidden; /* Prevent browser scrollbars */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modal-overlay {
+            background-color: rgba(244, 239, 230, 0.5); /* Semi-transparent ivory overlay */
+        }
+        .nav-dip {
+            clip-path: path("M0,0 H100 Q150,0 160,20 A40,40 0 0,0 240,20 Q250,0 300,0 H400 V100 H0 Z"); /* Rough approximation, refine if needed */
+            /* Using a simplified curve for CSS clip-path can be tricky, a simpler approach is a stacked circular cutout */
+        }
+        
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface h-screen w-screen relative">
+<!-- Background Dashboard (Simulated) -->
+<div class="absolute inset-0 pt-16 px-margin-mobile z-0 blur-sm pointer-events-none">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-center mb-2">Welcome Back, Chala_S</h1>
+<div class="flex flex-col items-center justify-center mb-8">
+<span class="font-display-lg text-display-lg">4,850</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">your current balance <span class="material-symbols-outlined text-[14px]">info</span></span>
+</div>
+<!-- Dummy content blocks -->
+<div class="bg-white rounded-xl p-4 mb-4 opacity-50"></div>
+<div class="bg-[#F3BCC8] rounded-xl p-4 opacity-50 h-32"></div>
+</div>
+<!-- Modal Overlay -->
+<div class="absolute inset-0 modal-overlay z-10 backdrop-blur-[2px]"></div>
+<!-- NavigationDrawer (Bottom Sheet Modal) -->
+<div class="fixed bottom-24 w-full px-margin-mobile z-[60] slide-up-transition duration-300 ease-out flex justify-center">
+<div class="bg-primary dark:bg-surface-container-lowest w-full max-w-md rounded-2xl shadow-xl flex flex-col p-lg relative overflow-hidden pb-10">
+<!-- Header -->
+<div class="flex justify-center items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-primary">Account Actions</h2>
+</div>
+<!-- List Items -->
+<div class="flex flex-col gap-6 w-full px-4 overflow-hidden">
+<!-- Item 1: Deposit -->
+<button class="flex items-center gap-4 hover:bg-surface-variant/20 transition-all rounded-lg p-2 group w-full text-left">
+<div class="w-12 h-12 rounded-full bg-[#B0E57C] flex items-center justify-center flex-shrink-0 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet" data-weight="fill">account_balance_wallet</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-primary dark:text-on-surface">Deposit via Telebirr</span>
+</button>
+<!-- Item 2: Payout -->
+<button class="flex items-center gap-4 hover:bg-surface-variant/20 transition-all rounded-lg p-2 group w-full text-left">
+<div class="w-12 h-12 rounded-full bg-[#F3BCC8] flex items-center justify-center flex-shrink-0 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="terminal" data-weight="fill">terminal</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-primary dark:text-on-surface">Execute Manual Payout</span>
+</button>
+<!-- Item 3: VIP -->
+<button class="flex items-center gap-4 hover:bg-surface-variant/20 transition-all rounded-lg p-2 group w-full text-left">
+<div class="w-12 h-12 rounded-full bg-[#AEC6CF] flex items-center justify-center flex-shrink-0 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up" data-weight="fill">trending_up</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-primary dark:text-on-surface">Upgrade VIP Staking Tier</span>
+</button>
+<!-- Item 4: Network -->
+<button class="flex items-center gap-4 hover:bg-surface-variant/20 transition-all rounded-lg p-2 group w-full text-left">
+<div class="w-12 h-12 rounded-full bg-[#F3E5AB] flex items-center justify-center flex-shrink-0 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="hub" data-weight="fill">hub</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-primary dark:text-on-surface">View Referral Code Network</span>
+</button>
+</div>
+<!-- Scroll indicator simple pill -->
+
+</div>
+</div>
+<!-- BottomNavBar -->
+<div class="fixed bottom-0 left-0 w-full z-[70] h-20 px-xs pb-sm">
+<div class="bg-primary dark:bg-surface-container-highest w-full h-full rounded-full shadow-lg relative flex justify-around items-center px-4 overflow-visible">
+<!-- Cutout Simulation for Center Button -->
+<div class="absolute left-1/2 -translate-x-1/2 -top-8 w-20 h-20 bg-[#F4EFE6] rounded-full z-0 flex items-center justify-center">
+</div>
+<!-- Nav Item 1 -->
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full z-10" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</a>
+<!-- Nav Item 2 -->
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full z-10" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+</a>
+<!-- Center Action FAB (Add / Deposit) - Acting as 'Active' toggle -->
+<button class="bg-secondary-container text-primary rounded-full scale-110 shadow-md w-14 h-14 flex items-center justify-center z-20 active:scale-95 transition-transform absolute left-1/2 -translate-x-1/2 -top-5">
+<span class="material-symbols-outlined text-2xl" data-icon="close">close</span>
+</button>
+<!-- Nav Item 4 -->
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full z-10" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</a>
+<!-- Nav Item 5 -->
+<a class="flex flex-col items-center justify-center text-on-primary dark:text-on-surface-variant hover:bg-primary-container/10 transition-colors w-16 h-full z-10" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</a>
+</div>
+</div>
+
+
+</body></html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>WalletHub - Daily Task Stream</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#444748",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f7f3f2",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-container": "#7a505a",
+                    "tertiary-fixed-dim": "#b2cad3",
+                    "secondary-fixed-dim": "#efb8c4",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#858383",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fdf8f8",
+                    "secondary-fixed": "#ffd9e0",
+                    "primary-container": "#1c1b1b",
+                    "surface-container": "#f1edec",
+                    "tertiary-container": "#061e25",
+                    "on-secondary-fixed-variant": "#633b45",
+                    "primary": "#000000",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-background": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed": "#061e25",
+                    "inverse-surface": "#313030",
+                    "background": "#fdf8f8",
+                    "on-secondary-fixed": "#31111b",
+                    "secondary": "#7d525d",
+                    "surface": "#fdf8f8",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#cee7f0",
+                    "inverse-on-surface": "#f4f0ef",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#708890",
+                    "on-primary-fixed": "#1c1b1b",
+                    "surface-container-high": "#ebe7e6",
+                    "surface-dim": "#ddd9d8",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-tint": "#5f5e5e",
+                    "outline": "#747878",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-fixed-variant": "#344a52",
+                    "secondary-container": "#fec6d2",
+                    "custom-canvas": "#F4EFE6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "sm": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F4EFE6;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface pb-32">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full sticky top-0 z-40 bg-custom-canvas">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young entrepreneur in a modern office, wearing a stylish minimalist outfit. The lighting is soft and warm, complementing the light mode cream background of the UI. The style is editorial and high-contrast, representing a successful digital native." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIZj1GWeQPlcFkTYZjRQvP27GzDzgsC3nXtY1R2pvDjxdPvNtIy-lFA1s7_jSJDAa9EM_sE10WRQ6NQ4xFrEeMKv4zEglwhrc26SDfOKswotlkV8HO1FvJO3uKyo-sB_sJmiRluvHg_Sji2Zyztn7LH7d7CSbt6uN90Ch3khEEPKVZ8bk_0ubNd5PRzvJvOOgvIf1puY13vCwWYBsyEhJT2c68rjarFleAURFQZ2f-NxquDzxFI3XjhlJ_-ghd-R9zLeG0irB_-MTJ">
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary">BirrStream</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2 rounded-full hover:bg-surface-container">
+            notifications
+        </button>
+</header>
+<main class="px-margin-mobile pt-4 space-y-xl">
+<!-- Header Section -->
+<section class="transition-all duration-700 opacity-100 translate-y-0">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Daily Task Stream</h1>
+</section>
+<!-- Top Banner: Stream Sponsor Track -->
+<section class="relative overflow-hidden bg-surface-container rounded-3xl p-lg border border-outline-variant flex gap-4 transition-all duration-700 opacity-100 translate-y-0">
+<div class="flex-1 space-y-2">
+<h2 class="text-headline-md font-headline-md">Stream Sponsor Track</h2>
+<p class="text-body-md text-on-surface-variant">Play the designated partner media stream for 60 consecutive seconds to authenticate your daily account yield allocation.</p>
+<div class="inline-block px-3 py-1 bg-surface-container-highest rounded-full">
+<span class="text-label-sm font-label-sm text-on-surface">Yield Allocation: <span class="font-bold">+4 ETB</span></span>
+</div>
+</div>
+<div class="w-24 h-24 flex-shrink-0 relative">
+<!-- Abstract Graphic Placeholder -->
+<div class="absolute inset-0 bg-secondary-container rounded-full opacity-20 scale-110"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="absolute -top-2 -right-2 bg-tertiary-fixed px-2 py-1 rounded-lg text-[10px] font-bold">SPONSOR</div>
+</div>
+</section>
+<!-- Main Action Button -->
+<section class="transition-all duration-700 opacity-100 translate-y-0">
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all shadow-lg">
+                Submit Task Verification Code
+            </button>
+</section>
+<!-- Carousel: Alternative Traffic Channels -->
+<section class="transition-all duration-700 opacity-100 translate-y-0">
+<div class="space-y-sm mb-lg">
+<h2 class="text-headline-md font-headline-md">Alternative Traffic Channels</h2>
+<p class="text-body-md text-on-surface-variant">Execute quick-action traffic interactions to build supplementary wallet liquid funds.</p>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile">
+<!-- Card 1 (Active/Primary) -->
+<div class="min-w-[280px] bg-tertiary-fixed p-lg rounded-3xl space-y-lg flex flex-col justify-between h-56 relative overflow-hidden">
+<div class="space-y-xs relative z-10">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-md font-headline-md text-on-tertiary-fixed">Join Broadcast Feed</h3>
+<span class="text-label-sm font-label-sm bg-on-tertiary-fixed/10 px-2 py-1 rounded">Instant</span>
+</div>
+<p class="text-body-md text-on-tertiary-fixed-variant leading-tight">Join the specialized partner announcement feed to unlock continuous tier task paths.</p>
+</div>
+<div class="flex items-center gap-4 relative z-10">
+<button class="bg-primary text-on-primary p-3 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="border border-on-tertiary-fixed-variant border-dashed p-3 rounded-full flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Background Decoration -->
+<div class="absolute -bottom-8 -right-8 w-32 h-32 bg-on-tertiary-fixed opacity-5 rounded-full"></div>
+</div>
+<!-- Card 2 (Pink) -->
+<div class="min-w-[280px] bg-secondary-fixed p-lg rounded-3xl space-y-lg flex flex-col justify-between h-56 relative overflow-hidden">
+<div class="space-y-xs relative z-10">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-md font-headline-md text-on-secondary-fixed">Affiliate Sync</h3>
+<span class="text-label-sm font-label-sm bg-on-secondary-fixed/10 px-2 py-1 rounded">2m</span>
+</div>
+<p class="text-body-md text-on-secondary-fixed-variant leading-tight">Synchronize your referral link across social channels for dynamic passive yield.</p>
+</div>
+<div class="flex items-center gap-4 relative z-10">
+<button class="bg-primary text-on-primary p-3 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined">group</span>
+</button>
+<button class="border border-on-secondary-fixed-variant border-dashed p-3 rounded-full flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 3 (Yellow/Neutral) -->
+<div class="min-w-[280px] bg-surface-container-highest p-lg rounded-3xl space-y-lg flex flex-col justify-between h-56 relative overflow-hidden">
+<div class="space-y-xs relative z-10">
+<div class="flex justify-between items-start">
+<h3 class="text-headline-md font-headline-md text-on-surface">Daily Check-in</h3>
+<span class="text-label-sm font-label-sm bg-on-surface/10 px-2 py-1 rounded">1s</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-tight">Maintain your streak to multiply daily rewards and unlock exclusive platform badges.</p>
+</div>
+<div class="flex items-center gap-4 relative z-10">
+<button class="bg-primary text-on-primary p-3 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined">done_all</span>
+</button>
+<button class="border border-outline border-dashed p-3 rounded-full flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Explore Section -->
+<section class="space-y-lg transition-all duration-700 opacity-100 translate-y-0">
+<h2 class="text-headline-md font-headline-md">Explore</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white rounded-3xl p-md flex flex-col gap-3">
+<div class="flex">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Immune system</span>
+</div>
+<div class="aspect-square rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of fresh, vibrant citrus fruits and ginger root on a clean white surface. High-contrast, bright, modern aesthetic. The scene conveys health, energy, and wellness, matching the light-mode UI colors like soft pink and clean whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFObIrCunhLxjaFyuIfI-ycw1HKrE6rgoN9zPl_PnoMJevx8SBYljvwCYsFWf-9_fHZcs43X4YtPcdV_Zd_4riusjofAeMqEhptjUvWfD__BZoDelU5LMQFPuTIzTarDYp2GQua8cvw9tVaQPLbYFI4Fs8OcfqAzBrA4qB54_9hJA-qLwaZ3f3jJButjuwBUHB2sPhuOxCFCenBeZmgSBx0UKmY7MD6XTunWnQgNsh1VviVQzHyGkAYPTm_t0ZlaFhZAb3lOHv0Va">
+</div>
+</div>
+<div class="bg-white rounded-3xl p-md flex flex-col gap-3">
+<div class="flex">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Digestive system</span>
+</div>
+<div class="aspect-square rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist overhead shot of a healthy bowl filled with colorful vegetables, nuts, and grains. The lighting is bright and airy, highlighting textures and colors against a soft cream background. Professional editorial photography style, suggesting clean living and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQb2XlDBQ-ZnG3lX7NgX5tf207fhja8iGjnHyG3xUvUD86iQemSdAAb9z9PmfIK6kzm3c6pfmDX9nPvmH25_LgtnPt1ei4d3fU1FeOSJ51tFdzUI1KuXSKOShbRWrOMcwW-7JiIYyxMFVBNWeBXhLGgb--ke2vu-hGW8PHLUtJ40VmFP8reLI77_jkquf29eFaxRNjiDxFdjz_mXD8l-K4JEjqEuIArhvpnYIBvJXG7guybH5Q2htINasbleMZ5d_cbLhfaUy6p65Y">
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Shell -->
+<nav class="fixed bottom-6 left-0 right-0 flex justify-around items-center px-4 py-2 mx-auto max-w-md w-[90%] bg-primary rounded-full z-50 shadow-xl"><a class="flex flex-col items-center justify-center text-on-primary opacity-60 p-2 hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">home</span></a><a class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed rounded-full p-2 h-12 w-12 scale-90 transition-all duration-200" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">checklist</span></a><div class="relative -top-1"><button class="bg-secondary-fixed text-on-secondary-fixed h-14 w-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(254,198,210,0.5)] active:scale-95 transition-all"><span class="material-symbols-outlined text-3xl font-bold">add</span></button></div><a class="flex flex-col items-center justify-center text-on-primary opacity-60 p-2 hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">group</span></a><a class="flex flex-col items-center justify-center text-on-primary opacity-60 p-2 hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">settings</span></a></nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Simple scroll reveal effect for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(section);
+        });
+    </script>
+
+
+
+
+</body></html>

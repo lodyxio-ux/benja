@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Delete Account - BirrStream</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#efb8c4",
+                      "outline-variant": "#c4c7c7",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary-container": "#708890",
+                      "surface-dim": "#ddd9d8",
+                      "on-primary-fixed": "#1c1b1b",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f4f0ef",
+                      "surface-bright": "#fdf8f8",
+                      "secondary-fixed": "#ffd9e0",
+                      "primary-container": "#1c1b1b",
+                      "outline": "#747878",
+                      "tertiary-fixed": "#cee7f0",
+                      "primary": "#000000",
+                      "on-tertiary-fixed": "#061e25",
+                      "on-background": "#1c1b1b",
+                      "inverse-primary": "#c8c6c5",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#061e25",
+                      "on-secondary-container": "#7a505a",
+                      "on-primary-container": "#858383",
+                      "surface-container-low": "#f7f3f2",
+                      "on-secondary-fixed-variant": "#633b45",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary": "#7d525d",
+                      "surface-container-high": "#ebe7e6",
+                      "surface-variant": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "tertiary": "#000000",
+                      "surface-tint": "#5f5e5e",
+                      "background": "#fdf8f8",
+                      "surface-container": "#f1edec",
+                      "secondary-container": "#fec6d2",
+                      "on-tertiary-fixed-variant": "#344a52",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#313030",
+                      "on-surface-variant": "#444748",
+                      "tertiary-fixed-dim": "#b2cad3",
+                      "on-primary-fixed-variant": "#474646",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-secondary-fixed": "#31111b",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "margin-desktop": "40px",
+                      "lg": "24px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4EFE6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen text-on-background flex flex-col items-center justify-center p-margin-mobile">
+<!-- Main Content Container -->
+<main class="w-full max-w-md bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-lg border border-outline-variant/30">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm text-center">
+<div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center mx-auto mb-2">
+<span class="material-symbols-outlined text-error font-headline-lg-mobile" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Delete Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Warning: This action is permanent and will erase all financial history and affiliate downline connections.
+            </p>
+</div>
+<!-- Challenge Section -->
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<p class="font-body-md text-body-md text-on-surface mb-md">
+                Type <strong class="font-bold">PERMANENT DELETE</strong> below to confirm.
+            </p>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="verification">Verification String</label>
+<input autocomplete="off" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-error focus:ring-1 focus:ring-error transition-colors" id="verification" placeholder="PERMANENT DELETE" type="text">
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-md rounded-full hover:bg-surface-tint transition-colors flex items-center justify-center gap-sm mt-sm" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete_forever</span>
+            Delete My Profile
+        </button>
+<!-- Cancel Action -->
+<button class="w-full bg-transparent border border-outline text-on-surface font-label-lg text-label-lg py-sm rounded-full hover:bg-surface-container-low transition-colors" type="button">
+            Cancel
+        </button>
+</main>
+<script>
+        // Simple client-side validation logic
+        const inputField = document.getElementById('verification');
+        const deleteButton = document.querySelector('button.bg-primary');
+
+        // Initially disable button slightly to show it requires action, though keeping full opacity for design
+        deleteButton.style.opacity = '0.5';
+        deleteButton.style.cursor = 'not-allowed';
+
+        inputField.addEventListener('input', (e) => {
+            if (e.target.value === 'PERMANENT DELETE') {
+                deleteButton.style.opacity = '1';
+                deleteButton.style.cursor = 'pointer';
+                deleteButton.classList.add('bg-error');
+                deleteButton.classList.remove('bg-primary');
+            } else {
+                deleteButton.style.opacity = '0.5';
+                deleteButton.style.cursor = 'not-allowed';
+                deleteButton.classList.remove('bg-error');
+                deleteButton.classList.add('bg-primary');
+            }
+        });
+    </script>
+</body></html>

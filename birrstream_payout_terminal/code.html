@@ -1,0 +1,196 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BirrStream Payout Request Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#313030",
+                    "inverse-primary": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#344a52",
+                    "on-tertiary-fixed": "#061e25",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#7a505a",
+                    "on-primary-fixed-variant": "#474646",
+                    "surface-dim": "#ddd9d8",
+                    "surface-container-high": "#ebe7e6",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f4f0ef",
+                    "on-background": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ffd9e0",
+                    "on-tertiary-container": "#708890",
+                    "on-surface": "#1c1b1b",
+                    "on-primary-container": "#858383",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container": "#f1edec",
+                    "primary": "#000000",
+                    "error": "#ba1a1a",
+                    "outline": "#747878",
+                    "tertiary-container": "#061e25",
+                    "surface-variant": "#e5e2e1",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#633b45",
+                    "primary-container": "#1c1b1b",
+                    "tertiary": "#000000",
+                    "on-surface-variant": "#444748",
+                    "surface-bright": "#fdf8f8",
+                    "outline-variant": "#c4c7c7",
+                    "background": "#fdf8f8",
+                    "tertiary-fixed-dim": "#b2cad3",
+                    "surface": "#fdf8f8",
+                    "surface-container-low": "#f7f3f2",
+                    "on-primary-fixed": "#1c1b1b",
+                    "tertiary-fixed": "#cee7f0",
+                    "secondary": "#7d525d",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#efb8c4",
+                    "on-secondary-fixed": "#31111b",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fec6d2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "margin-mobile": "20px",
+                    "lg": "24px",
+                    "margin-desktop": "40px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "label-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #F4EFE6; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface min-h-screen flex flex-col items-center pt-8 pb-32 px-margin-mobile">
+<!-- Header Section -->
+<header class="w-full max-w-md flex flex-col gap-sm mb-xl">
+<a class="flex items-center gap-sm text-on-surface-variant hover:text-primary transition-colors" href="javascript:history.back()">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span class="font-label-lg text-label-lg">Back</span>
+</a>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-tight">Request Withdrawal</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md flex flex-col gap-lg">
+<!-- Balance Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-sm">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Available Balance</h2>
+<div class="flex items-baseline gap-xs text-primary">
+<span class="font-display-lg text-display-lg">12,450</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant">ETB</span>
+</div><p class="text-label-sm text-on-surface-variant mt-xs">Your available withdrawal amount already reflects the platform's liquidity reserve policy.</p>
+<a class="mt-sm flex items-center justify-between text-on-tertiary-container bg-tertiary-fixed rounded-lg p-md hover:opacity-90 transition-opacity" href="/withdrawal-settings">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-lg text-label-lg">Configure Payout Bank</span>
+</div>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</section>
+<!-- Input Section -->
+<section class="flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-xs" for="amount">Withdrawal Amount (ETB)</label>
+<div class="relative flex items-center">
+<span class="absolute left-md font-body-lg text-body-lg text-on-surface-variant">ETB</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-md pl-[60px] pr-md font-body-lg text-body-lg text-primary focus:ring-2 focus:ring-primary focus:outline-none transition-shadow" id="amount" placeholder="0.00" type="number">
+</div>
+</div>
+<div class="flex flex-wrap gap-xs">
+<button class="bg-surface-container-low hover:bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface transition-colors border border-outline-variant">25%</button>
+<button class="bg-surface-container-low hover:bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface transition-colors border border-outline-variant">50%</button>
+<button class="bg-surface-container-low hover:bg-surface-container px-md py-sm rounded-full font-label-sm text-label-sm text-on-surface transition-colors border border-outline-variant">Max</button>
+</div>
+</section>
+<!-- Guardrail Alert -->
+<div class="bg-error-container text-on-error-container rounded-lg p-md flex items-start gap-md border border-on-error-container/20">
+<span class="material-symbols-outlined mt-xs text-error">warning</span>
+<div class="flex flex-col gap-xs">
+<h3 class="font-label-lg text-label-lg font-bold">System Guardrail Active</h3>
+<p class="font-body-md text-body-md text-sm opacity-90 leading-snug">
+                    A <strong>40% Liquidity Reserve</strong> is required. You must maintain at least 40% of your highest VIP package value in your wallet to process withdrawals.
+                </p>
+</div>
+</div><div class="mt-sm px-xs flex flex-col gap-xs">
+  <h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Next Steps After Submission</h4>
+  <ul class="flex flex-col gap-xs">
+    <li class="flex items-start gap-xs text-label-sm text-on-surface-variant">
+      <span class="mt-1.5 w-1 h-1 rounded-full bg-outline flex-shrink-0"></span>
+      <span class="">Withdrawal requests enter a verification review before processing.</span>
+    </li>
+    <li class="flex items-start gap-xs text-label-sm text-on-surface-variant">
+      <span class="mt-1.5 w-1 h-1 rounded-full bg-outline flex-shrink-0"></span>
+      <span class="">Approved requests are sent to your selected payout method.</span>
+    </li>
+    <li class="flex items-start gap-xs text-label-sm text-on-surface-variant">
+      <span class="mt-1.5 w-1 h-1 rounded-full bg-outline flex-shrink-0"></span>
+      <span class="">You'll receive a confirmation once your withdrawal has been processed.</span>
+    </li>
+  </ul>
+</div>
+<!-- Action Button -->
+<p class="text-center text-label-sm text-on-surface-variant mb-sm">Most verified payout requests are processed within 2–5 minutes.</p><button class="mt-lg w-full bg-primary text-on-primary font-label-lg text-label-lg rounded-full py-lg hover:opacity-90 active:scale-95 transition-all shadow-md">
+            Submit Payout Request
+        </button>
+</main>
+<script>
+        // Simple input formatting interaction
+        const amountInput = document.getElementById('amount');
+        amountInput.addEventListener('input', function(e) {
+            // Allow only numbers and a single decimal point
+            this.value = this.value.replace(/[^0-9.]/g, '');
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BirrStream - Deposit Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#7a505a",
+                      "on-surface-variant": "#444748",
+                      "secondary-fixed-dim": "#efb8c4",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#fec6d2",
+                      "outline": "#747878",
+                      "surface": "#fdf8f8",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c4c7c7",
+                      "surface-variant": "#e5e2e1",
+                      "surface-dim": "#ddd9d8",
+                      "on-primary-container": "#858383",
+                      "inverse-on-surface": "#f4f0ef",
+                      "background": "#f4efe6",
+                      "on-tertiary-fixed": "#061e25",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-secondary-fixed-variant": "#633b45",
+                      "on-secondary-fixed": "#31111b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f7f3f2",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#313030",
+                      "secondary": "#7d525d",
+                      "primary": "#121212",
+                      "surface-container-high": "#ebe7e6",
+                      "on-tertiary-container": "#708890",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#061e25",
+                      "surface-bright": "#fdf8f8",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#344a52",
+                      "surface-container-highest": "#e5e2e1",
+                      "inverse-primary": "#c8c6c5",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "surface-container": "#f1edec",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "primary-fixed": "#e5e2e1",
+                      "tertiary": "#000000",
+                      "on-background": "#1c1b1b",
+                      "secondary-fixed": "#ffd9e0",
+                      "tertiary-fixed-dim": "#b2cad3",
+                      "tertiary-fixed": "#cee7f0",
+                      "on-secondary": "#ffffff",
+                      "mint-green": "#cbefee",
+                      "accent-pink": "#f3bcc8",
+                      "accent-blue": "#aec6cf",
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "1rem",
+                      "3xl": "1.5rem",
+                      "4xl": "2rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xs": "4px",
+                      "margin-mobile": "20px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "label-lg": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk", "sans-serif"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk", "sans-serif"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          body {
+              -ms-overflow-style: none;  /* IE and Edge */
+              scrollbar-width: none;  /* Firefox */
+          }
+          body::-webkit-scrollbar {
+              display: none; /* Chrome, Safari and Opera */
+          }
+          .custom-clip-top {
+              clip-path: path('M 0 32 Q 0 0 32 0 L 343 0 Q 375 0 375 32 L 375 140 Q 375 172 343 172 L 235 172 A 48 48 0 0 1 140 172 L 32 172 Q 0 172 0 140 Z');
+          }
+          .custom-clip-bottom {
+              clip-path: path('M 0 32 Q 0 0 32 0 L 140 0 A 48 48 0 0 1 235 0 L 343 0 Q 375 0 375 32 L 375 140 Q 375 172 343 172 L 32 172 Q 0 172 0 140 Z');
+          }
+          @keyframes spinner {
+            to {transform: rotate(360deg);}
+          }
+          .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spinner 0.6s linear infinite;
+          }
+      </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-start text-on-surface font-body-md overflow-hidden relative">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-background flex justify-between items-center px-margin-mobile h-16">
+<button class="w-12 h-12 rounded-full border border-primary flex items-center justify-center hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">chevron_left</span>
+</button>
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">BirrStream ID...</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="w-full max-w-[375px] mx-auto px-margin-mobile pt-24 pb-32 flex-grow flex flex-col relative">
+<!-- Header Section -->
+<div class="mb-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Deposit Status Expires In</p>
+<div class="flex items-baseline gap-2">
+<h1 class="font-display-lg text-display-lg">14:59</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Minutes</span>
+</div>
+</div>
+<!-- H Interlock Architecture -->
+<div class="relative w-full aspect-[375/344] flex flex-col items-center justify-center isolate">
+<!-- Upper Card (Mint Green) -->
+<div class="bg-mint-green w-full h-[172px] rounded-4xl relative z-10 flex flex-col justify-between p-6 overflow-hidden custom-clip-top">
+<div class="flex justify-between items-start w-full">
+<span class="font-label-lg text-label-lg text-primary">Step 1: Transfer via Telebirr</span>
+<div class="flex gap-2">
+<button class="bg-[#fde2b4] text-primary px-3 py-1 rounded-full font-label-sm text-label-sm transition-all active:scale-95" id="copy-btn">Copy</button>
+<button class="bg-[#e4d5fb] text-primary px-3 py-1 rounded-full font-label-sm text-label-sm transition-all active:scale-95" id="qr-btn">QR</button>
+</div>
+</div>
+<div class="flex justify-between items-end w-full pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary/70">Merchant ID</span>
+<span class="font-headline-md text-headline-md text-primary" id="merchant-id">0968452312</span>
+</div>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="font-headline-md text-headline-md text-primary">1,000</span>
+<span class="font-label-sm text-label-sm text-primary/70">ETB</span>
+</div>
+</div>
+</div>
+<!-- Central Interlocking Badge -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-background rounded-full flex items-center justify-center p-2 shadow-[0_0_0_8px_#f4efe6] w-14 h-14" style="top: calc(164px);">
+<div class="w-full h-full bg-primary rounded-full flex items-center justify-center border-4 border-background">
+<span class="material-symbols-outlined text-white text-2xl">attach_file</span>
+</div>
+</div>
+<!-- Lower Card (Dark Charcoal) -->
+<div class="bg-primary w-full h-[172px] rounded-4xl relative z-20 flex flex-col justify-between p-6 -mt-4 custom-clip-bottom text-white">
+<div class="flex justify-between items-start w-full pt-6 pl-4">
+<span class="font-label-lg text-label-lg">Step 2: Submit Verification Slip</span>
+</div>
+<div class="w-full flex flex-col gap-4">
+<div class="relative w-full">
+<input class="w-full bg-white/5 border-none rounded-2xl py-4 px-4 text-white placeholder:text-white/40 focus:ring-1 focus:ring-accent-pink font-body-md text-body-md" placeholder="Telebirr transaction reference" type="text"/>
+</div><p class="text-white/40 font-label-sm text-[10px] mt-1 px-2">Used to verify your payment.</p>
+<button class="bg-surface-container-high/20 hover:bg-surface-container-high/30 transition-colors w-max mx-auto px-6 py-2 rounded-full flex items-center gap-2 border border-white/10">
+<span class="font-label-sm text-label-sm">Overview</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="bg-white/10 border border-white/10 text-white px-6 py-3 rounded-2xl w-full flex items-center justify-center gap-3 shadow-sm hover:bg-white/20 transition-colors mt-2">
+<span class="material-symbols-outlined text-accent-blue">image</span>
+<span class="font-label-lg text-label-lg">Attach Receipt Screenshot</span>
+<span class="material-symbols-outlined text-white/40">add_circle</span>
+</button></div>
+</div>
+</div>
+<!-- Summary details -->
+<div class="w-full space-y-4 px-2 mt-8">
+<div class="flex justify-between items-center border-b border-primary/5 pb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Processing Time</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">~2-5 Minutes</span>
+</div>
+<div class="flex justify-between items-center border-b border-primary/5 pb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Network Fee <span class="material-symbols-outlined text-[10px] bg-surface-variant rounded-full p-0.5">help</span></span>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-primary font-bold">0.00 ETB</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Absolute bottom footer slider -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile bg-background/80 backdrop-blur-md z-50 pb-8">
+<button class="bg-primary rounded-full p-2 flex items-center w-full max-w-[375px] mx-auto shadow-xl relative group overflow-hidden transition-all" id="submit-btn">
+<!-- Simulated slider track -->
+<div class="absolute inset-0 bg-gradient-to-r from-accent-pink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-14 h-14 bg-white rounded-full flex items-center justify-center z-10 shrink-0 shadow-sm transition-all" id="submit-icon-wrapper">
+<span class="material-symbols-outlined text-primary font-bold" id="submit-icon">arrow_forward</span>
+</div>
+<div class="flex-grow text-center pr-14 z-10">
+<span class="font-label-lg text-label-lg text-white" id="submit-text">Submit Deposit for Verification →</span>
+</div>
+<div class="absolute right-2 w-14 h-14 bg-white/10 rounded-full flex items-center justify-center z-10 pointer-events-none">
+<span class="material-symbols-outlined text-white/30">lock</span>
+</div>
+</button>
+</div>
+<script>
+    // 1. COPY ACTION
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', () => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('scale-105');
+        
+        // Optional: actually copy text
+        const merchantId = document.getElementById('merchant-id').textContent;
+        navigator.clipboard.writeText(merchantId).catch(() => {});
+
+        setTimeout(() => {
+            copyBtn.textContent = originalText;
+            copyBtn.classList.remove('scale-105');
+        }, 2000);
+    });
+
+    // 2. QR ACTION
+    const qrBtn = document.getElementById('qr-btn');
+    qrBtn.addEventListener('click', () => {
+        qrBtn.classList.add('bg-white', 'shadow-inner');
+        setTimeout(() => {
+            qrBtn.classList.remove('bg-white', 'shadow-inner');
+        }, 300);
+    });
+
+    // 3. SUBMIT BUTTON
+    const submitBtn = document.getElementById('submit-btn');
+    const submitText = document.getElementById('submit-text');
+    const submitIconWrapper = document.getElementById('submit-icon-wrapper');
+    const submitIcon = document.getElementById('submit-icon');
+
+    submitBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Disable button
+        submitBtn.disabled = true;
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.classList.add('opacity-70');
+        
+        // Change text
+        submitText.textContent = 'Processing...';
+        
+        // Replace icon with spinner
+        submitIcon.remove();
+        const spinner = document.createElement('div');
+        spinner.className = 'spinner';
+        submitIconWrapper.appendChild(spinner);
+    });
+</script>
+</body></html>

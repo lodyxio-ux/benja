@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Referral Generation Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#121212",
+                        "background-light": "#F4EFE6",
+                        "background-dark": "#1A1A1A",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#242424",
+                        "brand-pink": "#F8C1D6",
+                        "brand-blue": "#9EC4EE",
+                        "brand-green": "#C4D6B0",
+                        "brand-yellow": "#F9E492"
+                    },
+                    fontFamily: {
+                        display: ["Outfit", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen flex items-center justify-center p-4">
+<main class="w-full max-w-[390px] h-[844px] bg-surface-light dark:bg-surface-dark rounded-[2.5rem] shadow-xl overflow-hidden relative flex flex-col">
+<header class="flex justify-between items-center px-6 pt-4 pb-2 z-10 bg-transparent">
+<span class="text-sm font-semibold tracking-tight">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-icons text-sm">signal_cellular_4_bar</span>
+<span class="material-icons text-sm">wifi</span>
+<span class="material-icons text-sm transform rotate-90">battery_full</span>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24 relative">
+<div class="px-6 py-4 flex items-center justify-between">
+<button class="w-10 h-10 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-xl">arrow_back</span>
+</button>
+<div class="flex-1"></div>
+</div>
+<div class="px-6 pt-2 pb-6">
+<h1 class="text-3xl font-bold text-center mb-1">Invite &amp; Earn</h1>
+<p class="text-center text-gray-500 dark:text-gray-400 text-sm">Share BirrStream with friends and get rewarded.</p>
+</div>
+<div class="px-6 mb-8">
+<div class="bg-brand-pink/20 dark:bg-brand-pink/10 rounded-3xl p-6 relative overflow-hidden flex flex-col items-center justify-center border border-brand-pink/30 dark:border-brand-pink/20">
+<div class="absolute -top-4 -right-4 w-16 h-16 bg-brand-yellow/40 rounded-full blur-xl"></div>
+<div class="absolute -bottom-6 -left-6 w-24 h-24 bg-brand-blue/30 rounded-full blur-xl"></div>
+<span class="text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400 mb-2 relative z-10">Your Invite Code</span>
+<div class="flex items-center gap-3 relative z-10 bg-white/60 dark:bg-black/20 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/50 dark:border-white/10 shadow-sm mb-4">
+<span class="text-3xl font-bold tracking-widest text-primary dark:text-white">BST-8932</span>
+<button class="w-8 h-8 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow-sm text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
+<span class="material-icons-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="bg-white dark:bg-gray-800 p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 relative z-10">
+<img alt="Generated QR Code for referral link" class="w-32 h-32 object-cover rounded-xl grayscale opacity-80 mix-blend-multiply dark:mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLcBIsQjGMM-lkM6R7uJH9mL5znDj_NldxglS4VHreMT-ZG-MlnHbLmtjTrnlpvdZxL41Jh98u0a_tKfWvfZNh10ywvbAC-6pHllSF7aQobmDm85QYaiozjtkkteCBjoPdetCor1ecg9grGX9UG86kIwsttjjLhmJ2b-oJ8tk3IJnJVxNh-D5G1b8RDvc4Ddv7zgCRkHHaD4tmhkZqKjgx7ilC5h6V9mZRlcXx_tXPCYfyIeY6pypauxjQDHZRZbV6TzAvPOg5Lb8h">
+</div>
+</div>
+</div>
+<div class="px-6 mb-8">
+<h2 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-3">Invite Link</h2>
+<div class="flex items-center gap-2 bg-gray-50 dark:bg-gray-800/50 p-1.5 rounded-2xl border border-gray-100 dark:border-gray-700">
+<div class="flex-1 pl-4 truncate text-sm text-gray-600 dark:text-gray-400">
+                        birrstream.com/ref/bst8932
+                    </div>
+<button class="bg-primary text-white text-sm font-medium py-2.5 px-5 rounded-xl flex items-center gap-1.5 hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-[16px]">ios_share</span>
+                        Share
+                    </button>
+</div>
+</div>
+<div class="px-6 mb-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-semibold text-gray-800 dark:text-gray-200">Referral Rewards</h2>
+<button class="text-xs font-medium text-gray-500 hover:text-primary dark:hover:text-white flex items-center">
+                        Details <span class="material-icons-outlined text-[14px] ml-0.5">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-brand-blue/10 dark:bg-brand-blue/5 rounded-2xl p-4 border border-brand-blue/20 dark:border-brand-blue/10">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-brand-blue/20 dark:bg-brand-blue/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-icons-outlined text-sm">group</span>
+</div>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Friends Invited</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="text-2xl font-bold">12</span>
+</div>
+</div>
+<div class="bg-brand-green/10 dark:bg-brand-green/5 rounded-2xl p-4 border border-brand-green/20 dark:border-brand-green/10">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-brand-green/30 dark:bg-brand-green/20 flex items-center justify-center text-green-700 dark:text-green-400">
+<span class="material-icons-outlined text-sm">stars</span>
+</div>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Points Earned</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="text-2xl font-bold">6,000</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-6 mb-6">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Recent Referrals</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwAFsWd8_gs0SRvPE7YXI30vUyVbdFWT7E-hFNZFCJXinplTMB3PTBhUR3-ECVbddUTntUnV8lJSiZkiVTFfh-40fFhyKx0XBD1heo1HWiIY2WjCapz6xblNffYGEkfJLEzXCKM9_zuogQy5-cNS5CUqJglbyxTy2yYn-d89-ElWUHwJpOt-14UStJfknrjxYKwe6awzqGEN1dGpFR2g3Z5LfVnYTy8Ak_KnpcvUf0ENfoJUG4FTn6iSqYd15W44CnDWcOSCbPu0Ld">
+</div>
+<div>
+<p class="text-sm font-semibold">Sarah Jenkins</p>
+<p class="text-xs text-gray-500">Joined today</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-green-600 dark:text-green-400">+500 pts</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-[10px] font-medium text-green-700 dark:text-green-400 mt-1">Completed</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex items-center justify-center text-gray-500 font-semibold text-sm">
+                                MK
+                            </div>
+<div>
+<p class="text-sm font-semibold">Michael K.</p>
+<p class="text-xs text-gray-500">Joined yesterday</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-gray-400">Pending</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-[10px] font-medium text-yellow-700 dark:text-yellow-500 mt-1">Awaiting purchase</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-[90%]">
+<div class="bg-primary text-white rounded-[1.75rem] px-6 py-4 flex items-center justify-between shadow-lg">
+<button class="text-gray-400 hover:text-white transition-colors flex flex-col items-center">
+<span class="material-icons-outlined text-[22px]">favorite_border</span>
+</button>
+<button class="text-gray-400 hover:text-white transition-colors flex flex-col items-center">
+<span class="material-icons-outlined text-[22px]">calendar_today</span>
+</button>
+<div class="relative -mt-8">
+<button class="w-14 h-14 bg-brand-pink rounded-full flex items-center justify-center shadow-lg text-primary hover:scale-105 transition-transform border-4 border-surface-light dark:border-surface-dark">
+<span class="material-icons text-2xl">add</span>
+</button>
+</div>
+<button class="text-gray-400 hover:text-white transition-colors flex flex-col items-center">
+<span class="material-icons-outlined text-[22px]">chat_bubble_outline</span>
+</button>
+<button class="text-white flex flex-col items-center relative">
+<span class="material-icons-outlined text-[22px]">person_outline</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-brand-pink rounded-full"></span>
+</button>
+</div>
+<div class="w-32 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mt-5"></div>
+</div>
+</main>
+
+</body></html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>WalletHub Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed": "#31111b",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-primary-container": "#858383",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fdf8f8",
+                        "on-background": "#1c1b1b",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f7f3f2",
+                        "background": "#fdf8f8",
+                        "secondary-container": "#fec6d2",
+                        "surface-dim": "#ddd9d8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#7a505a",
+                        "inverse-primary": "#c8c6c5",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-on-surface": "#f4f0ef",
+                        "secondary": "#7d525d",
+                        "primary-container": "#1c1b1b",
+                        "primary": "#000000",
+                        "outline-variant": "#c4c7c7",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "secondary-fixed-dim": "#efb8c4",
+                        "surface-container": "#f1edec",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#b2cad3",
+                        "secondary-fixed": "#ffd9e0",
+                        "inverse-surface": "#313030",
+                        "on-tertiary-container": "#708890",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-container": "#061e25",
+                        "on-tertiary-fixed-variant": "#344a52",
+                        "tertiary-fixed": "#cee7f0",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ebe7e6",
+                        "on-secondary-fixed-variant": "#633b45",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-tertiary-fixed": "#061e25",
+                        "surface-bright": "#fdf8f8",
+                        "on-surface": "#1c1b1b",
+                        "brand-paper": "#F4EFE6",
+                        "brand-charcoal": "#121212",
+                        "brand-pink": "#F3BCC8",
+                        "brand-blue": "#AEC6CF",
+                        "brand-green": "#B0E57C"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "margin-desktop": "40px",
+                        "lg": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F4EFE6;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .donut-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+        }
+        .floating-icon {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            z-index: 10;
+        }
+        /* Custom cutout for the floating nav bar */
+        .nav-cutout {
+            clip-path: polygon(0 0, 40% 0, 42% 15%, 50% 30%, 58% 15%, 60% 0, 100% 0, 100% 100%, 0 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar (Minimal Shell) -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 bg-brand-paper/80 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a young business executive with a warm, friendly smile, set against a soft beige studio background. The lighting is bright and editorial, matching a modern light-mode financial application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj0TLdyu0gKMujVGI1MakJ4YSCq_ftyo6l17tCxn_0JcLWZNCFZEdILKDBDcWMLFf3CNLlszapNZIYsUdpn6c92XLk66HCGZBA_ZC0NOenNlv5IXA_rEw8ErC5lXpm0lJiSaUFvtXuZpi2IuyNPa-1zlUgVAzixZm80R_iuwSJIFut-hErRUbw6GOEQafe7uSAZpO9i_H-j6d8zTLUuv5M5i915JPgBDSFGhtICv8_P8ze2q0ZWTxuWF6lMSsDQBieHJ8rR9iysO5M">
+</div>
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm-mobile opacity-60">Good Morning</span>
+<span class="text-label-lg font-label-lg font-bold">Taigo Wilkinson</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-margin-mobile max-w-md mx-auto space-y-6">
+<!-- 1. Portfolio Hero -->
+<section class="flex flex-col items-center bg-white p-6 rounded-2xl shadow-sm border border-brand-charcoal/5 relative"><div class="absolute top-4 right-4 flex items-center gap-1.5"><div class="w-1.5 h-1.5 bg-brand-green rounded-full"></div><span class="text-[10px] font-bold text-brand-charcoal/40 uppercase tracking-tighter">Live</span></div>
+<div class="text-center">
+<h2 class="text-label-sm font-label-sm text-brand-charcoal/60 uppercase tracking-wide">Total Portfolio Value</h2>
+<div class="text-display-lg font-display-lg text-brand-charcoal mt-1">4,850 <span class="text-headline-md">ETB</span></div>
+</div>
+<div class="grid grid-cols-3 gap-0 w-full mt-6 pt-6 border-t border-brand-charcoal/10">
+<div class="text-center px-2">
+<div class="text-[10px] text-brand-charcoal/60 uppercase font-bold mb-1">Available Balance</div>
+<div class="text-label-lg font-bold text-brand-charcoal">1,250 ETB</div>
+</div>
+<div class="text-center border-l border-brand-charcoal/10 px-2">
+<div class="text-[10px] text-brand-charcoal/60 uppercase font-bold mb-1">Locked Reserve</div>
+<div class="text-label-lg font-bold text-brand-charcoal">3,600 ETB</div><div class="text-[8px] leading-tight text-brand-charcoal/40 mt-1 px-1">Protected by the 40% Liquidity Reserve Policy</div>
+</div>
+<div class="text-center border-l border-brand-charcoal/10 px-2">
+<div class="text-[10px] text-brand-charcoal/60 uppercase font-bold mb-1">Today's Earnings</div>
+<div class="text-label-lg font-bold text-brand-green tracking-tight">+45 ETB</div>
+</div>
+</div>
+</section>
+<!-- 2. Active VIP Status -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-brand-charcoal/5 flex items-center gap-6">
+<div class="relative w-24 h-24 flex-shrink-0">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#f1edec" stroke-width="8"></circle>
+<!-- 4/7 days = ~57%. Dash array 251.32. 57% of 251.32 = 143.2 -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#121212" stroke-dasharray="143.2 251.32" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-brand-charcoal">4/7</span>
+<span class="text-[10px] text-brand-charcoal/60">Days</span>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<div class="inline-block bg-brand-pink/20 text-brand-charcoal text-xs font-bold px-2 py-1 rounded">VIP 3 Elite</div>
+<div class="text-label-sm text-brand-charcoal/60">Investment Cycle</div>
+<div class="text-label-lg font-bold text-brand-charcoal">3 Days Remaining</div>
+<div class="text-label-sm text-brand-green font-bold pt-1">Expected Yield: +35 ETB</div>
+</div>
+</section>
+<!-- 3. Quick Actions -->
+<section class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-brand-charcoal text-white rounded-xl hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm">Deposit</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-white border border-brand-charcoal/10 text-brand-charcoal rounded-xl hover:bg-brand-charcoal/5 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-label-sm font-label-sm">Withdraw</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-white border border-brand-charcoal/10 text-brand-charcoal rounded-xl hover:bg-brand-charcoal/5 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-label-sm font-label-sm">Daily Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-white border border-brand-charcoal/10 text-brand-charcoal rounded-xl hover:bg-brand-charcoal/5 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">group_add</span>
+<span class="text-label-sm font-label-sm">Invite</span>
+</button>
+</section>
+<!-- 4. VIP Achievement Progress -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-brand-charcoal/5 space-y-5">
+<h2 class="text-headline-md font-headline-md text-brand-charcoal">VIP Progress</h2><p class="text-label-sm text-brand-charcoal/60 mt-1">Achievement milestones unlocked through portfolio growth and platform activity.</p>
+<div class="space-y-4">
+<!-- Elite -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-end"><span class="text-label-lg font-label-lg text-brand-charcoal">Elite Active Stake</span><span class="text-label-sm font-label-sm font-bold text-brand-charcoal/60">Complete</span></div>
+<div class="w-full h-2.5 bg-brand-charcoal/5 rounded-full overflow-hidden"><div class="h-full bg-brand-pink rounded-full" style="width: 100%"></div></div>
+</div>
+<!-- Apex -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-end"><span class="text-label-lg font-label-lg text-brand-charcoal">Apex Active Stake</span><span class="text-label-sm font-label-sm font-bold text-brand-charcoal/60">Complete</span></div>
+<div class="w-full h-2.5 bg-brand-charcoal/5 rounded-full overflow-hidden"><div class="h-full bg-brand-blue rounded-full" style="width: 100%"></div></div>
+</div>
+<!-- Titan -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-end"><span class="text-label-sm font-label-sm font-bold text-brand-charcoal">Active</span><span class="text-label-sm font-label-sm font-bold text-brand-charcoal">Active</span></div>
+<div class="w-full h-2.5 bg-brand-charcoal/5 rounded-full overflow-hidden"><div class="h-full bg-brand-green rounded-full" style="width: 15%"></div></div><div class="text-[10px] text-brand-charcoal/60 mt-1">1,800 ETB remaining to unlock Titan</div>
+</div>
+<!-- Alpha -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-end"><span class="text-label-lg font-label-lg text-brand-charcoal/40">Alpha Active Stake</span><span class="text-label-sm font-label-sm font-bold text-brand-charcoal/40">Locked</span></div>
+<div class="w-full h-2.5 bg-brand-charcoal/5 rounded-full overflow-hidden"><div class="h-full bg-brand-charcoal opacity-20 rounded-full" style="width: 0%"></div></div>
+</div>
+</div>
+</section>
+<!-- 5. Daily Engagement -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-brand-charcoal/5 space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-label-lg font-label-lg font-bold text-brand-charcoal">Daily Engagement</h3>
+<span class="text-xs bg-brand-charcoal/5 px-2 py-1 rounded text-brand-charcoal/60">3/5 Tasks Done</span>
+</div>
+<div class="flex justify-between items-center gap-1">
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-white"><span class="material-symbols-outlined text-sm">check</span></div><span class="text-[10px] opacity-60">M</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-white"><span class="material-symbols-outlined text-sm">check</span></div><span class="text-[10px] opacity-60">T</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-white"><span class="material-symbols-outlined text-sm">check</span></div><span class="text-[10px] opacity-60">W</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-brand-pink flex items-center justify-center text-brand-charcoal font-bold text-xs">4</div><span class="text-[10px] font-bold">T</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-brand-charcoal/20 text-xs">5</div><span class="text-[10px] opacity-60">F</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-brand-charcoal/20 text-xs">6</div><span class="text-[10px] opacity-60">S</span></div>
+<div class="flex flex-col items-center gap-1"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-brand-charcoal/20 text-xs">7</div><span class="text-[10px] opacity-60">S</span></div>
+</div>
+</section>
+<!-- 6. System Status -->
+<section class="bg-brand-charcoal p-6 rounded-2xl shadow-sm border border-brand-charcoal/5 text-white mb-8">
+<h3 class="text-label-lg font-label-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-green text-lg">check_circle</span>
+Operational Status
+</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-3 border-b border-white/10">
+<span class="text-label-sm text-white/60">Liquidity Reserve Status</span>
+<span class="text-label-sm font-bold text-brand-green">Optimal</span>
+</div>
+<div class="flex justify-between items-center pb-3 border-b border-white/10">
+<span class="text-label-sm text-white/60">Pending Commissions</span>
+<span class="text-label-sm font-bold">150 ETB</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-sm text-white/60">Next Yield Reset</span>
+<span class="text-label-sm font-bold text-brand-pink">2h 15m</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Global Floating Navigation Shell -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-md z-50">
+<!-- Floating FAB Button -->
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 z-[60]">
+<button class="w-16 h-16 bg-brand-pink rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-brand-charcoal text-3xl font-bold">add</span>
+</button>
+</div>
+<!-- The Dark Navigation Shell -->
+<div class="bg-brand-charcoal rounded-full h-18 py-3 px-2 flex justify-around items-center nav-cutout relative">
+<!-- Left Side -->
+<div class="flex-1 flex justify-around items-center pr-8">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-2 h-11 w-11 transition-all">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &quot;FILL&quot; 1;">home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/60 p-2 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">checklist</span>
+</button>
+</div>
+<!-- Empty space for the FAB cutout -->
+<div class="w-12"></div>
+<!-- Right Side -->
+<div class="flex-1 flex justify-around items-center pl-8">
+<button class="flex flex-col items-center justify-center text-white/60 p-2 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">group</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/60 p-2 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+</div>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the FAB
+        const fab = document.querySelector('nav button.bg-brand-pink');
+        fab.addEventListener('click', () => {
+            console.log('Action FAB Clicked');
+            fab.classList.add('rotate-90');
+            setTimeout(() => fab.classList.remove('rotate-90'), 200);
+        });
+
+        // Scroll highlight logic for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+
+
+</body></html>

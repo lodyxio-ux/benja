@@ -1,0 +1,229 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BirrStream - Reset Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #F4EFE6; /* Specific request override */
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#efb8c4",
+                      "outline-variant": "#c4c7c7",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary-container": "#708890",
+                      "surface-dim": "#ddd9d8",
+                      "on-primary-fixed": "#1c1b1b",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f4f0ef",
+                      "surface-bright": "#fdf8f8",
+                      "secondary-fixed": "#ffd9e0",
+                      "primary-container": "#1c1b1b",
+                      "outline": "#747878",
+                      "tertiary-fixed": "#cee7f0",
+                      "primary": "#000000",
+                      "on-tertiary-fixed": "#061e25",
+                      "on-background": "#1c1b1b",
+                      "inverse-primary": "#c8c6c5",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#061e25",
+                      "on-secondary-container": "#7a505a",
+                      "on-primary-container": "#858383",
+                      "surface-container-low": "#f7f3f2",
+                      "on-secondary-fixed-variant": "#633b45",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary": "#7d525d",
+                      "surface-container-high": "#ebe7e6",
+                      "surface-variant": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "tertiary": "#000000",
+                      "surface-tint": "#5f5e5e",
+                      "background": "#fdf8f8",
+                      "surface-container": "#f1edec",
+                      "secondary-container": "#fec6d2",
+                      "on-tertiary-fixed-variant": "#344a52",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#313030",
+                      "on-surface-variant": "#444748",
+                      "tertiary-fixed-dim": "#b2cad3",
+                      "on-primary-fixed-variant": "#474646",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-secondary-fixed": "#31111b",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "margin-desktop": "40px",
+                      "lg": "24px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "34px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center p-margin-mobile relative overflow-hidden">
+<!-- TopAppBar Suppressed due to linear/transactional nature of the flow -->
+<main class="w-full max-w-[400px] z-10 flex flex-col gap-xl">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm items-center text-center">
+<!-- Simple subtle logo representation -->
+<div class="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-primary text-[32px]">lock_reset</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Reset Password</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">
+                Enter your registered email address to receive a secure recovery token.
+            </p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col gap-lg w-full">
+<form action="#" class="flex flex-col gap-lg" method="POST">
+<!-- Email Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface" for="email">Email Address</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container/5 border-b border-outline-variant focus:border-primary focus:ring-0 font-body-md text-body-md text-on-surface transition-colors placeholder:text-on-surface-variant/50" id="email" name="email" placeholder="name@example.com" required="" type="email">
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-[#121212] hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-4 rounded-full transition-all duration-200 active:scale-[0.98] mt-sm flex items-center justify-center gap-2 group" type="submit">
+                    Send Reset Link
+                    <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Bottom Link -->
+<div class="text-center mt-md">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-xs" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to Login
+            </a>
+</div>
+</main>
+<!-- Subtle atmospheric background elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden opacity-50">
+<div class="absolute top-[-20%] right-[-10%] w-[300px] h-[300px] rounded-full bg-secondary-fixed-dim/20 blur-[80px]"></div>
+<div class="absolute bottom-[-10%] left-[-20%] w-[400px] h-[400px] rounded-full bg-tertiary-fixed/30 blur-[100px]"></div>
+</div>
+<!-- BottomNavBar Suppressed due to transactional dead-end intent -->
+</body></html>
